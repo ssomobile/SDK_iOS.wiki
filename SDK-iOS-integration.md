@@ -1,42 +1,52 @@
 # **SDK description** #
 
-SDK is a library...
-Written in swift.
+SDK is iOS framework with closed source code, written in swift.
 
-User has to be logged in from every application (using login dialog) to get appropriate tracking of purchase process and get free or bundled purchase content.
+User has to be logged in from every application (using login dialog) get free applications content.
 
 # **SDK installation** #
 
 ### **With cocoapods** ###
-SDK can be installed using cocoapods.
-[This is how to setup SDK via cocoapods]
+[Cocoapods will be added later]
 
 ### **Install SDK manually** ###
 
-[This is how to setup SDK manually]
+- Download SSOMobile.framework
+- Copy SSOMobile.framework to your project
 
 # **SDK initialization** #
-Publisher Key and Check ID should be copied from publisher console settings
+Publisher Key should be copied from publisher console settings.
+
+To activate SSO please call from your AppDelegate 
 ```
-SDK.init(publisherKey:String, checkId: String, completion: ((Error?) -> Void)?)
+SSO.shared.activate(apiKey: String, completion: ((NSError?) -> Swift.Void)?)
 ```
 
 # **SDK logging system** #
-SSO can output text to console
+You may configure debug output to console. To configure please call
 ```
-SDK.enableConsoleLogging(_ enabled: Bool)
+enableConsoleLogging(_ enabled: Bool)
 ```
 
+# **Using custom font in dialogs** #
+You may use any custom font for all dialogs that are shown by SSO. To configure font please use "font" property
+```
+font: UIFont?
+```
+If you will not setup any custom font, than default OS font will be used when displaying dialogs.
 
-# **User login** #
-SDK will check if the user is already logged in
+**Note:** Custom font configuration is not available for Login, Log out, Sign up and Terms of conditions dialogs
+
+# **Showing Store front dialog** #
+"Store front" dialog is a dialog for selecting in apps for the application. 
+Store front should be configured in web console. Please read page how to configure store front.
 ```
-SDK.isLoggedIn() -> Bool
+func showStoreFront(completion: @escaping (String, NSError?) -> Swift.Void)
 ```
-SDK will automatically show login dialog
-```
-SDK.login(completion: (Error?) -> Void)
-```
+
+# **Login to SSO system** #
+Login button is part of Store front dialog.
+
 
 # **Getting available content** #
 ```
