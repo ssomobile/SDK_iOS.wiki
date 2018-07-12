@@ -14,24 +14,31 @@ User has to be logged in from every application (using login dialog) get free ap
 - Download SSOMobile.framework
 - Copy SSOMobile.framework to your project
 
+# **SDK common considerations** #
+To call any function please use "shared" property for SSO.
+
+```
+SSO.shared
+```
+
 # **SDK initialization** #
 Publisher Key should be copied from publisher console settings.
 
 To activate SSO please call from your AppDelegate 
 ```
-SSO.shared.activate(apiKey: String, completion: ((NSError?) -> Swift.Void)?)
+func activate(apiKey: String, completion: ((NSError?) -> Swift.Void)?)
 ```
 
 # **SDK logging system** #
-You may configure debug output to console. To configure please call
+You may configure debug output to console. To configure please call. Console logging is enabled by default.
 ```
-enableConsoleLogging(_ enabled: Bool)
+func enableConsoleLogging(_ enabled: Bool)
 ```
 
 # **Using custom font in dialogs** #
 You may use any custom font for all dialogs that are shown by SSO. To configure font please use "font" property
 ```
-font: UIFont?
+var font: UIFont?
 ```
 If you will not setup any custom font, than default OS font will be used when displaying dialogs.
 
@@ -45,7 +52,7 @@ func showStoreFront(completion: @escaping (String, NSError?) -> Swift.Void)
 ```
 
 # **Login to SSO system** #
-Login button is part of Store front dialog.
+Login button is part of Store front dialog. You don't need to use any callback to show login dialog. When user becomes logged in, button automatically will be updated and reflect the fact that user is already logged in into SSO system
 
 
 # **Getting available content** #
