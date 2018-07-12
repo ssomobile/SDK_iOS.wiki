@@ -51,6 +51,8 @@ Store front should be configured in web console. Please read page how to configu
 func showStoreFront(completion: @escaping (String, NSError?) -> Swift.Void)
 ```
 
+In the completions
+
 # **Login to SSO system** #
 Login button is part of Store front dialog. You don't need to use any callback to show login dialog. When user becomes logged in, button automatically will be updated and reflect the fact that user is already logged in into SSO system
 
