@@ -14,6 +14,8 @@ User has to be logged in from every application (using login dialog) get free ap
 - Download SSOMobile.framework
 - Copy SSOMobile.framework to your project
 
+![](https://github.com/ssomobile/SSOWikiData/blob/master/images/ios_project_tree_1.png?raw=true)
+
 # **SDK common considerations** #
 To call any function please use "shared" property for SSO.
 
