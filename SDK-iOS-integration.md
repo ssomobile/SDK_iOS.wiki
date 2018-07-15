@@ -78,8 +78,7 @@ Return value: Array of inapp IDs with valid dates for current application
 
 # **Purchase process tracking** #
 
-**!!! It is very important to report purchases from SDKs to SSO because all content from campaigns is provided basing on this information !!!
-**
+**It is very important to report purchases from SDKs to SSO because all content from campaigns is provided basing on this information !**
 
 Every function should be called during implementation of purchase process
 
