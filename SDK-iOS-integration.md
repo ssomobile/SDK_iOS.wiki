@@ -51,57 +51,56 @@ Store front should be configured in web console. Please read page how to configu
 func showStoreFront(completion: @escaping (String, NSError?) -> Swift.Void)
 ```
 
-In the completions
+In the completion block passed ID for selected inapp purchase. 
+Besides that there is a group of hardcoded values:
+
+- _"Restore"_ - It means that user pressed "Restore" button
+- _"RedeemCode"_ - It means that user pressed "Redeem coupon" button
+- _"OnTimer"_ - It means that timeout period is expired and dialog was closed
+- _"OnClosePressed"_ - It means that user just pressed "Close" button without any selection
 
 # **Login to SSO system** #
-Login button is part of Store front dialog. You don't need to use any callback to show login dialog. When user becomes logged in, button automatically will be updated and reflect the fact that user is already logged in into SSO system
+Login button is part of Store front dialog. You don't need to use any callback to show login dialog. When user becomes logged in, "Login" button automatically will be updated and reflect the fact that user is already logged in into SSO system
 
 
 # **Getting available content** #
 ```
-SDK.getAvailableContent(completion: ([String], Error?) -> Void)
+func getAvailableContent(completion: @escaping ([SSOMobile.AvailableContentItem], NSError?) -> Swift.Void)
+where 
+struct AvailableContentItem {
+    var inappId: String
+    var validUntil: Date
+}
 ```
-Return value: Array of inapp IDs for current application 
-
-# **Showing promoted apps** #
-```
-SDK.showPromotedApps(completion: (Error?) -> Void)
-```
-That will show dialog with list of promoted applications (Icon + app name + some other info). If user clicks on list item, he will be redirected to Appstore page of corresponding application.
-
-
-# **Showing free content of other apps** #
-```
-SDK.showPromotedContent(completion: (Error?) -> Void)
-```
-That will show dialog with list of applications with free content (Icon + app name + some other info). If user clicks on list item, he will be redirected to Appstore page of corresponding application.
-
+Return value: Array of inapp IDs with valid dates for current application 
 
 # **Purchase process tracking** #
 
-
-**!!! It is very important to report purchases to SSO because all content from campaigns is provided basing on this information !!!
+**!!! It is very important to report purchases from SDKs to SSO because all content from campaigns is provided basing on this information !!!
 **
 
-Call this when you start purchase process
+Every function should be called during implementation of purchase process
+
+When you start purchase process call
 ```
-SDK.onPurchaseStarted(purchaseId: String)
+func onPurchaseStarted(purchaseId: String, completion: ((NSError?) -> Swift.Void)?)
 ```
 
-Call this is your purchase has been failed
+When your purchase has been failed call
 ```
-SDK.onPurchaseFailed(purchaseId: String)
-```
-
-Call this is your purchase has been cancelled
-```
-SDK.onPurchaseCanceled(purchaseId: String)
+func onPurchaseFailed(purchaseId: String, completion: ((NSError?) -> Swift.Void)?)
 ```
 
-Call this is your purchase has been finished successfully
+When your purchase has been cancelled call
 ```
-SDK.onPurchaseSuccess(purchaseId: String)
+func onPurchaseCanceled(purchaseId: String, completion: ((NSError?) -> Swift.Void)?)
+```
+
+When purchase has been finished successfully call
+```
+func onPurchaseSucceeded(purchaseId: String, validUntil: Date, completion: ((NSError?) -> Swift.Void)?)
 ```
 
 
 # **Errors description** #
+In most of completion handlers passed error variable which will have a value in case of error occurrence
