@@ -11,6 +11,8 @@ User has to be logged in from every application (using login dialog) get free ap
 
 ### **Install SDK manually** ###
 
+Please, do not use this version of SDK to release app to App Store because it is "fat" binary and simulator architectures should be omitted before store release!
+
 - Download [latest version of SSOMobile.framework](https://github.com/ssomobile/SDK_iOS)
 - Copy SSOMobile.framework to your project
 
