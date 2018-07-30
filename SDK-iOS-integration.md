@@ -52,7 +52,7 @@ If you will not setup any custom font, than default OS font will be used when di
 "Store front" dialog is a dialog for selecting in apps for the application. 
 Store front should be configured in web console. Please read page how to configure store front.
 ```
-func showStoreFront(completion: @escaping (String, NSError?) -> Swift.Void)
+func showStoreFront(completion: @escaping (String, NSError?) -> Void)
 ```
 
 In the completion block passed ID for selected inapp purchase. 
@@ -62,6 +62,24 @@ Besides that there is a group of hardcoded values:
 - _"RedeemCode"_ - It means that user pressed "Redeem coupon" button
 - _"OnTimer"_ - It means that timeout period is expired and dialog was closed
 - _"OnClosePressed"_ - It means that user just pressed "Close" button without any selection
+
+# **Showing Coupon front dialog** #
+"Coupon front" dialog is a dialog for entering coupon code for the application. 
+Appearance of Coupon front should be configured in web console. And also corresponding campaign should be configured. Please read page how to configure coupon front.
+```
+func showCouponFront(completion: @escaping (Bool?, Date?, NSError?) -> Void)
+```
+In the completion block passed following values:
+- _"isValid"_ - Indicates if entered code valid or not. If the value is nil it means that dialog was just closed without any error.
+- _"validUntil"_ - Returns end valid date for coupon
+- _"error"_ - Error in case of error
+
+# **Showing custom dialog messages** #
+SSO uses main window to show it's content. That is why SSO dialogs system should be used.
+```
+func showDialog(message: String, buttonTitles: [String], completion: ((String) -> Void)?)
+```
+In the completion block selected pressed button text is passed
 
 # **Login to SSO system** #
 Login button is part of Store front dialog. You don't need to use any callback to show login dialog. When user becomes logged in, "Login" button automatically will be updated and reflect the fact that user is already logged in into SSO system
